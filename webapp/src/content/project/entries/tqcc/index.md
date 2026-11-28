@@ -1,6 +1,6 @@
 ---
 title: "TQCC"
-sortOrder: 2
+sortOrder: 5
 summary: "A fast, accessible site for a Belfast cycling club, with content that non-technical editors can maintain."
 datePublished: 2026-02-15
 dateModified: 2026-09-29
@@ -10,7 +10,7 @@ liveUrl: "https://www.titanicquartercc.com/"
 liveLabel: "Visit TQCC"
 heroImage: "./_assets/tqcc-ride-schedule-page.png"
 heroAlt: "The Titanic Quarter Cycling Club rides page, showing weekly Wednesday group rides with start times, distances, and pace levels."
-featured: true
+featured: false
 draft: false
 seoTitle: "TQCC case study: a cycling club website | Neil Armstrong"
 seoDescription: "How Neil Armstrong built the Titanic Quarter Cycling Club website with Astro, Markdown content collections, structured data, and a CMS for non-technical editors."

@@ -137,9 +137,9 @@ if (homepageBlogPosts.length > 0) {
     </Container>
 
     <CardRail label="Featured open source" columns="two">
-      {featuredProjects.map((project, index) => (
+      {featuredProjects.map(project => (
         <li>
-          <FeaturedProject project={project} featured={index === 0} compact />
+          <FeaturedProject project={project} compact />
         </li>
       ))}
     </CardRail>
