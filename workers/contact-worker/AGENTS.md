@@ -1,7 +1,7 @@
 # AGENTS.md — contact-worker
 
-The only server-side code: a Cloudflare Worker behind the contact form. It receives the POST at
-`https://contact.neilarmstrong.dev/` (a Workers custom domain, because the apex is DNS-only on GitHub Pages), checks the
+The Cloudflare Worker behind the contact form receives the POST at
+`https://contact.neilarmstrong.dev/` on its own Workers custom domain. It checks the
 origin, the honeypot and the field limits, verifies the Turnstile token, and sends the message through Email Routing's
 `send_email` binding with the visitor as `Reply-To`. The field names, limits and response JSON come from
 `@personal-site/shared/contact`.

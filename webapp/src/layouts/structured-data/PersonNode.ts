@@ -14,6 +14,7 @@ export function buildPersonNode(): JsonLdNode {
     url: absoluteUrl("/"),
     image: absoluteUrl(portraitImageUrl),
     homeLocation: {"@type": "Place", name: siteConfig.identity.location},
+    contactPoint: {"@type": "ContactPoint", contactType: "professional enquiries", url: absoluteUrl("/contact/")},
     // alumniOf is the schema.org property for a past organisation. worksFor would claim a current job.
     alumniOf: [
       {"@type": "CollegeOrUniversity", name: "Ulster University"},

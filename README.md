@@ -18,7 +18,8 @@ It is a pnpm workspace:
 
 | Folder                    | Contains                                                                                  |
 | ------------------------- | ----------------------------------------------------------------------------------------- |
-| `webapp/`                 | The Astro site, deployed to GitHub Pages                                                  |
+| `webapp/`                 | The Astro site, served by Cloudflare Workers Static Assets                                |
+| `infra/`                  | Alchemy deployment and HTTP checks for the built site                                     |
 | `workers/contact-worker/` | The Cloudflare Worker behind the contact form, deployed by its own workflow with Wrangler |
 | `shared/`                 | Base tool configuration, and the code the site and the Worker both use                    |
 

@@ -20,6 +20,16 @@ export function buildLlmsText({
 }: LlmsTextOptions): string {
   const sections = [
     `# ${name}\n\n> ${description}`,
+    [
+      "## When to use this site",
+      "",
+      `Read the links below for examples from my work and trips. To get the homepage as Markdown, send GET ${absoluteUrl("/")} with the header \`Accept: text/markdown\`.`,
+      "",
+      `- [Professional case studies](${absoluteUrl("/software/#professional-work")}): Read how I’ve built new products and modernised critical systems.`,
+      `- [Open-source projects](${absoluteUrl("/software/#open-source")}): Find project write-ups and links to the repositories.`,
+      `- [Cycling](${absoluteUrl("/cycling/")}): Find long-distance trip reports with routes, photos, and ride logs.`,
+      `- [Contact](${absoluteUrl("/contact/")}): Find my LinkedIn profile and contact form for professional enquiries.`,
+    ].join("\n"),
     buildSection("Key pages", keyPages.map(buildPageLine)),
     buildSection("Professional work", caseStudies.map(buildSummaryLine)),
     buildSection("Open-source projects", projects.map(buildSummaryLine)),

@@ -48,3 +48,9 @@ it("ends with a single newline", () => {
   expect(buildLlmsText(options).endsWith("\n")).toBe(true);
   expect(buildLlmsText(options).endsWith("\n\n")).toBe(false);
 });
+
+it("tells agents when to use the site and how to reach the published material", () => {
+  expect(buildLlmsText(options)).toMatch(
+    /## When to use this site\n\n[^\n]*Accept: text\/markdown[^\n]*\n\n- \[Professional case studies\].*\n- \[Open-source projects\].*\n- \[Cycling\].*\n- \[Contact\]\(https:\/\/neilarmstrong\.dev\/contact\/\)/,
+  );
+});

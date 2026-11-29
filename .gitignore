@@ -21,5 +21,7 @@ coverage/
 # Cloudflare Worker local state and secrets (the contact Worker reads its secrets from .dev.vars under `wrangler dev`).
 /workers/*/.wrangler/
 /workers/*/.dev.vars
+/infra/.alchemy/
+/infra/.wrangler/
 # Playwright MCP session output (snapshots, screenshots, console logs).
 .playwright-mcp/

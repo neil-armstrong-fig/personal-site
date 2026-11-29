@@ -2,7 +2,7 @@
 
 Everything that lives outside the code: what was created by hand on Cloudflare and GitHub, what is local-only and not in
 git, and what the workflows automate. Use it to rebuild the site on a fresh account, and to check nothing has been
-forgotten. Last verified against the live accounts on 2026-10-01.
+forgotten. The existing services were last checked against the live accounts on 2026-10-01. Apply the site hosting steps below at cutover.
 
 Keep it current: any change to infrastructure, secrets, DNS, workflow triggers or deployment steps updates this file in
 the same pass (see `AGENTS.md`). Never put an account ID, zone ID, token, secret or personal address in it; use the
@@ -13,18 +13,19 @@ zone ID, and `<inbox>` is the address contact messages are delivered to.
 
 ## What exists
 
-### Cloudflare (created by hand; none of it is in code)
+### Cloudflare
 
 | Item                           | Details                                                                                                                                                                                                                                                                                                                            |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Zone `neilarmstrong.dev`       | Nameservers `lex.ns.cloudflare.com` and `pola.ns.cloudflare.com`. All DNS lives here.                                                                                                                                                                                                                                              |
-| DNS: apex                      | Four A records to GitHub Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. **DNS-only (not proxied)**, so GitHub serves the apex directly.                                                                                                                                                        |
-| DNS: `www`, `janggi`           | CNAME to `neil-armstrong-fig.github.io`. `janggi` belongs to the separate Janggi repository and its own Pages deployment.                                                                                                                                                                                                          |
+| DNS: apex and `www`            | The site Worker custom domain provisions the apex record. Use a proxied placeholder A record (`192.0.2.0`) for `www`, with a redirect preserving path and query to the HTTPS apex. Redirect apex HTTP requests to HTTPS with the same path and query.                                                                              |
+| DNS: `janggi`                  | CNAME to `neil-armstrong-fig.github.io` for the separate Janggi repository and its own Pages deployment.                                                                                                                                                                                                                           |
 | DNS: `media`, `contact`        | Proxied records created automatically by the R2 custom domain and the Worker custom domain. Do not create them by hand.                                                                                                                                                                                                            |
 | DNS: mail                      | MX `route1`, `route2` and `route3.mx.cloudflare.net` and the SPF TXT `v=spf1 include:_spf.mx.cloudflare.net ~all`, added by enabling Email Routing. Enabling it affects any other mail on the domain.                                                                                                                              |
 | DNS: Google Search Console     | TXT record generated when the Search Console domain property was verified. Keep the value in Cloudflare, not in this file.                                                                                                                                                                                                         |
 | R2 bucket                      | `personal-site-videos`. Custom domain `media.neilarmstrong.dev` (active). The public `r2.dev` URL is **disabled**. CORS: GET and HEAD from `https://neilarmstrong.dev` and `http://localhost:4321` (the Astro dev server). Minimum TLS 1.2. Lifecycle: the default rule that aborts incomplete multipart uploads after 7 days.     |
 | R2 S3 credentials              | An R2 API token (Object Read & Write on the bucket), used by rclone only. Stored in the local `~/.config/rclone/rclone.conf` as the remote `cloudflare-personal-site-videos`, whose `endpoint` is `https://<account-id>.r2.cloudflarestorage.com` (no bucket path).                                                                |
+| Site Worker and Alchemy state  | `personal-site-webapp` serves the Astro build with a custom domain on the apex. Preview URLs and Worker observability are disabled. The production Alchemy stage stores its encrypted state in the separate `personal-site-alchemy-state` Worker, which needs an account Workers subdomain.                                        |
 | Worker `personal-site-contact` | Created by the first `wrangler deploy` from `workers/contact-worker/`. Custom domain `contact.neilarmstrong.dev`; `workers.dev` and preview URLs are off. Workers Logs retains one privacy-safe outcome for every request at 100% sampling. Invocation logs and traces are off, and query strings are redacted (`wrangler.jsonc`). |
 | Worker secrets                 | `TURNSTILE_SECRET` and `CONTACT_TO_ADDRESS` (`<inbox>`), set once with `wrangler secret put`. A deploy leaves them in place. They are never in git or `wrangler.jsonc`.                                                                                                                                                            |
 | Turnstile widget               | For hostname `neilarmstrong.dev`. The **site key** is public and lives in `webapp/src/site/SiteConfig.ts`; the **secret** is the Worker secret above.                                                                                                                                                                              |
@@ -34,13 +35,12 @@ zone ID, and `<inbox>` is the address contact messages are delivered to.
 
 ### GitHub (created by hand)
 
-- **Pages** on this repository: source is GitHub Actions, custom domain `neilarmstrong.dev`, HTTPS enforced. `main` has
-  no branch protection.
+- **Site release:** GitHub Actions deploys through Alchemy when the repository Actions variable
+  `PERSONAL_SITE_DEPLOY_ENABLED` is `true`. Leave it unset until the first Cloudflare release passes live verification.
 - **Pages** on the Janggi repository: custom domain `janggi.neilarmstrong.dev`, HTTPS enforced.
-- **Repository secrets used by workflows:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (the Worker deploy).
-- **No other repository secrets.** The Strava credentials live only in the local `.env` (the sync runs locally), and
-  `CONTACT_TO_ADDRESS` and `TURNSTILE_SECRET` live only on the Worker. Copies of all five were deleted from GitHub on
-  2026-10-01 because no workflow read them. The Turnstile secret can be read again in the Turnstile dashboard.
+- **Repository secrets used by workflows:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for deployment,
+  plus `ALCHEMY_PASSWORD` and `ALCHEMY_STATE_TOKEN` for the site release. The Strava credentials live in the local
+  `.env`. `CONTACT_TO_ADDRESS` and `TURNSTILE_SECRET` are secrets on the contact Worker.
 
 ### Google Search Console (created by hand)
 
@@ -78,11 +78,11 @@ zone ID, and `<inbox>` is the address contact messages are delivered to.
 
 ## What is automated
 
-| Trigger                                                                                                               | Workflow                    | Does                                                                                                                                                                                        |
-| --------------------------------------------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Push to `main`, or a pull request                                                                                     | `ci-cd.yml`                 | `pnpm build` (all package checks, the Astro build, and `validate:build`, which HEAD-checks every trip video on the R2 origin). On `main` only, then deploys to Pages and notifies IndexNow. |
-| Push to `main`                                                                                                        | `lighthouse.yml`            | Lighthouse CI against `webapp/dist/`.                                                                                                                                                       |
-| Push to `main` that changes `workers/contact-worker/src/**`, its `wrangler.jsonc` or `shared/src/**`, or a manual run | `deploy-contact-worker.yml` | The `shared` and Worker checks, then `wrangler deploy`, which also applies the custom-domain route from `wrangler.jsonc`. Secrets are untouched.                                            |
+| Trigger                                                                                                               | Workflow                    | Does                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Push to `main`, or a pull request                                                                                     | `ci-cd.yml`                 | `pnpm build` (all package checks, the Astro build, and `validate:build`, which HEAD-checks every trip video on the R2 origin). Verifies the built site in local Wrangler. With the release variable enabled, it deploys the tested artifact on `main` and notifies IndexNow after live verification. |
+| Push to `main`                                                                                                        | `lighthouse.yml`            | Lighthouse CI against `webapp/dist/`.                                                                                                                                                                                                                                                                |
+| Push to `main` that changes `workers/contact-worker/src/**`, its `wrangler.jsonc` or `shared/src/**`, or a manual run | `deploy-contact-worker.yml` | The `shared` and Worker checks, then `wrangler deploy`, which also applies the custom-domain route from `wrangler.jsonc`. Secrets are untouched.                                                                                                                                                     |
 
 **Not automated, always by hand:** uploading videos to R2 (`rclone copy`, dry run first), the bucket's domain and CORS,
 every secret, Turnstile, Email Routing, DNS beyond the automatic records, Search Console, the Strava sync and media
@@ -91,9 +91,8 @@ scripts, and photo and video processing. Pushing the site does not publish the W
 ## Rebuilding from nothing
 
 1. **Domain.** Add `neilarmstrong.dev` to Cloudflare and point the registrar at the two nameservers above.
-2. **GitHub.** Create the repository, push the code, and in Settings → Pages choose GitHub Actions as the source, set the
-   custom domain and enforce HTTPS. Add the four apex A records and the `www` CNAME. Do the same for the Janggi
-   repository if it is being rebuilt.
+2. **GitHub.** Create the repository and push the code. Add the site release credentials and follow the site rollout
+   below after the first build passes. Configure GitHub Pages in the Janggi repository if it is being rebuilt.
 3. **Google Search Console.** Create the `neilarmstrong.dev` domain property, add its generated verification record to
    Cloudflare DNS, submit `https://neilarmstrong.dev/sitemap-index.xml`, and keep Search generative AI inclusion set to
    **Include my site's links and content in Search generative AI features**. Never copy the verification value here.
@@ -110,11 +109,35 @@ scripts, and photo and video processing. Pushing the site does not publish the W
 7. **Worker.** Run `wrangler login`, then `pnpm run deploy` from `workers/contact-worker/`. Set `TURNSTILE_SECRET` and
    `CONTACT_TO_ADDRESS` with `wrangler secret put`, and confirm `contact.neilarmstrong.dev` shows as a Custom Domain on
    the Worker.
-8. **CI.** Create the Cloudflare API token, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets,
-   and push to `main`.
+8. **CI.** Set the release credentials described below. Follow the site rollout before enabling the release variable.
 9. **Abuse protection.** Nothing to set up: there is no rate-limit rule (see the table). Add one only if abuse appears.
 10. **Check.** Open the live contact page, send a message, and confirm it arrives with the visitor as `Reply-To`.
     Check `https://neilarmstrong.dev/`, `https://janggi.neilarmstrong.dev/` and a trip video URL on the media origin.
+
+## Site release and DNS cutover
+
+1. Verify the account has a Workers subdomain and the zone has active TLS coverage for the apex and `www`. Set
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` using the correct account and a token that can edit Worker scripts.
+   Set a dedicated `ALCHEMY_PASSWORD` for state encryption and a separate `ALCHEMY_STATE_TOKEN` for access to the
+   state Worker. Use stable random values and store them privately in the local release environment and GitHub Actions.
+2. Keep `PERSONAL_SITE_DEPLOY_ENABLED` unset. From the clean, tested release commit, run:
+
+   ```sh
+   pnpm build
+   pnpm --filter @personal-site/infra stamp
+   pnpm --filter @personal-site/infra smoke:local
+   pnpm --filter @personal-site/infra provision
+   ```
+
+3. Record the previous apex and www DNS values and keep the existing GitHub Pages deployment available for rollback.
+   Attach `neilarmstrong.dev` to `personal-site-webapp` under **Workers & Pages → Settings → Domains & Routes**.
+   Replace the four previous GitHub Pages apex A records with the Worker custom domain record. Set the `www` record
+   and the exact-host www and HTTPS redirects described above. Scope the redirects to the apex and `www`.
+4. Run `pnpm --filter @personal-site/infra smoke https://neilarmstrong.dev` from the same build. Check a trip video and
+   the live site in a browser. If the cutover fails, remove the new apex domain and redirects and restore the previous
+   DNS records. Once the checks pass, retire Pages in this repository and set `PERSONAL_SITE_DEPLOY_ENABLED=true`.
+   Dispatch the workflow from `main` and verify the deployed commit and IndexNow result. Later releases can be
+   rolled back to a previously deployed Worker version from the Cloudflare dashboard.
 
 ## Privacy notes
 

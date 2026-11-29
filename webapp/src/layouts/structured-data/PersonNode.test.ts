@@ -12,6 +12,11 @@ it("describes and disambiguates the person", () => {
     name: "Neil Armstrong",
     jobTitle: "Software architect and developer",
     homeLocation: {"@type": "Place", name: "London, United Kingdom"},
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "professional enquiries",
+      url: "https://neilarmstrong.dev/contact/",
+    },
     alumniOf: [
       {"@type": "CollegeOrUniversity", name: "Ulster University"},
       {"@type": "Organization", name: "Instil Software", sameAs: "https://www.linkedin.com/company/instilhq"},

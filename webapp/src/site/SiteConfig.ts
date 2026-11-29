@@ -27,7 +27,7 @@ interface SiteSocialLinks {
 }
 
 interface ContactFormConfiguration {
-  // The contact Worker, on its own Cloudflare custom domain because the apex is served by GitHub Pages.
+  // The contact Worker has its own Cloudflare custom domain.
   endpoint: string;
   // Public by design: the widget's site key. The matching secret lives only in the Worker.
   turnstileSiteKey: string;

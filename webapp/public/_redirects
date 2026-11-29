@@ -1,0 +1,2 @@
+# Keep Naver's exact verification URL when Cloudflare canonicalises other .html paths.
+/naver2656f66be8a45a518ae30bce670acbd9.html /naver2656f66be8a45a518ae30bce670acbd9 200

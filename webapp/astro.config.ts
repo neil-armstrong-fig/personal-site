@@ -11,8 +11,7 @@ import {isUnlistedPath} from "./src/site/unlisted-pages/UnlistedPages";
 export default defineConfig({
   site: "https://neilarmstrong.dev",
   output: "static",
-  // The posts are listed on /software/, so the old index sends visitors there. GitHub Pages cannot send a 301: Astro
-  // writes a page with a meta refresh and a canonical link to the target instead.
+  // The posts are listed on /software/, so the old index sends visitors there via Astro's static redirect page.
   redirects: {"/blog": "/software/#blog"},
   image: {
     layout: "constrained",

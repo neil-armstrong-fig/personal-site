@@ -9,24 +9,18 @@ import SectionHeading from "@src/components/layout/section-heading/SectionHeadin
 import Eyebrow from "@src/components/typography/eyebrow/Eyebrow.astro";
 import portraitImage from "@src/assets/portrait/neil-armstrong.jpg";
 import BaseLayout from "@src/layouts/BaseLayout.astro";
-import {getPublishedBlogPosts} from "@src/content/blog/GetPublishedBlogPosts";
-import {getPublishedProfessionalCaseStudies} from "@src/content/professional-case-study/GetPublishedProfessionalCaseStudies";
-import {getPublishedProjects} from "@src/content/project/GetPublishedProjects";
-import {getPublishedTrips} from "@src/content/trip/GetPublishedTrips";
 import {siteConfig} from "@src/site/SiteConfig";
 import CardRail from "./_components/card-rail/CardRail.astro";
 import FeaturedBlogPosts from "./_components/featured-blog-posts/FeaturedBlogPosts.astro";
-import {selectHomepageBlogPosts} from "./_components/featured-blog-posts/homepage-blog-posts/SelectHomepageBlogPosts";
+import {getHomepageContent} from "./_components/homepage-content/GetHomepageContent";
+import {homepageCopy} from "./_components/homepage-content/HomepageCopy";
 import FeaturedCaseStudies from "./_components/featured-case-studies/FeaturedCaseStudies.astro";
 import FeaturedProject from "./_components/featured-project/FeaturedProject.astro";
 import FeaturedTrip from "./_components/featured-trip/FeaturedTrip.astro";
 import ProofStrip from "./_components/proof-strip/ProofStrip.astro";
 import RouteLine from "./_components/route-line/RouteLine.astro";
 
-const featuredProjects = (await getPublishedProjects()).filter(project => project.data.featured);
-const caseStudies = await getPublishedProfessionalCaseStudies();
-const featuredTrip = (await getPublishedTrips()).find(trip => trip.data.featured);
-const homepageBlogPosts = selectHomepageBlogPosts(await getPublishedBlogPosts());
+const {featuredProjects, caseStudies, featuredTrip, homepageBlogPosts} = await getHomepageContent();
 const sectionNavItems = [
   {href: "#professional-work", label: "Professional work"},
   {href: "#open-source", label: "Open source"},
@@ -47,14 +41,10 @@ if (homepageBlogPosts.length > 0) {
         <Eyebrow>{siteConfig.identity.locationLabel}</Eyebrow>
 
         <h1 class="mb-6 max-w-[38rem] text-[clamp(1.6rem,1.3rem+1.3vw,2.3rem)] leading-[1.2] tracking-[-0.025em]">
-          I’m Neil Armstrong, a software architect based in {siteConfig.identity.baseCity}. I lead teams that build new
-          products and modernise critical systems.
+          {homepageCopy.introduction}
         </h1>
 
-        <p class="mb-8 max-w-[36rem] text-[1.1rem]">
-          Full stack for over a decade, from React and 3D in the browser to AWS serverless, Java, Kotlin, and native
-          Android. I’ve led teams of up to ten as tech lead and engineering lead.
-        </p>
+        <p class="mb-8 max-w-[36rem] text-[1.1rem]">{homepageCopy.experience}</p>
 
         <div class="flex flex-wrap gap-3">
           <Button variant="primary" href="/software/">
@@ -90,7 +80,7 @@ if (homepageBlogPosts.length > 0) {
       <SectionHeading
         level={2}
         eyebrow="Professional work"
-        heading="Products and systems I’ve delivered"
+        heading={homepageCopy.caseStudiesHeading}
         intro="Anonymised case studies, from bespoke new products from scratch to critical system migrations."
       >
         <SoftwareArchiveLink archive="case-studies" fromHome />
@@ -109,7 +99,7 @@ if (homepageBlogPosts.length > 0) {
         id="blog"
       >
         <Container>
-          <SectionHeading level={2} eyebrow="Opinions" heading="How I like to build software">
+          <SectionHeading level={2} eyebrow="Opinions" heading={homepageCopy.blogHeading}>
             <SoftwareArchiveLink archive="opinions" fromHome />
 
             <Button variant="secondary" class="max-md:hidden" href="/software/#blog">
@@ -132,7 +122,7 @@ if (homepageBlogPosts.length > 0) {
       <SectionHeading
         level={2}
         eyebrow="Open source"
-        heading="Projects built in the open"
+        heading={homepageCopy.projectsHeading}
         intro="Software I build in the open, and how I approach architecture."
       >
         <SoftwareArchiveLink archive="open-source" fromHome />

@@ -62,6 +62,7 @@ async function validateBuild(): Promise<void> {
   await assertSitemaps();
   await assertBuilt("/indexnow-key.txt", "/indexnow-key.txt");
   await assertBuilt("/llms.txt", "/llms.txt");
+  await assertBuilt("/index.md", "/index.md");
 }
 
 function firstMatch(html: string, pattern: RegExp): string {

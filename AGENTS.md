@@ -1,12 +1,13 @@
 # Personal Website — Agent Instructions
 
 The personal website of the site owner (“the developer”), at `https://neilarmstrong.dev`, from
-`https://github.com/neil-armstrong-fig/personal-site`. A pnpm workspace of three packages. Keep these instructions
+`https://github.com/neil-armstrong-fig/personal-site`. A pnpm workspace of four packages. Keep these instructions
 current as commands, structure and conventions change.
 
 | Package                   | Contains                                               | May import                           | Guidance                                |
 | ------------------------- | ------------------------------------------------------ | ------------------------------------ | --------------------------------------- |
-| `webapp/`                 | The Astro site (static, GitHub Pages)                  | itself and `@personal-site/shared`   | `webapp/AGENTS.md`, plus `src/content/` |
+| `webapp/`                 | The Astro site (Workers Static Assets)                 | itself and `@personal-site/shared`   | `webapp/AGENTS.md`, plus `src/content/` |
+| `infra/`                  | The site Worker, release, and HTTP checks              | itself and shared tool configuration | `infra/AGENTS.md`                       |
 | `workers/contact-worker/` | The Cloudflare Worker behind the contact form          | itself and `@personal-site/shared`   | `workers/contact-worker/AGENTS.md`      |
 | `shared/`                 | Base tool config, and what more than one package needs | itself only: the bottom of the graph | `shared/AGENTS.md`                      |
 
@@ -56,7 +57,7 @@ index, or create commits unless the developer explicitly asks.
 ## Commands
 
 Run every command from the repository root; the root package forwards each to the right package, and `pnpm checks` and
-`pnpm build` cover all three. Site-only commands (Strava, trip media, Lighthouse, validation) are in `webapp/AGENTS.md`.
+`pnpm build` cover all four. Site-only commands (Strava, trip media, Lighthouse, validation) are in `webapp/AGENTS.md`.
 
 - `pnpm dev` — local development; `pnpm preview` — preview the production build
 - `pnpm checks` — lint, format check, type/content check and unit tests: the main quality gate, run with
@@ -71,7 +72,7 @@ Run every command from the repository root; the root package forwards each to th
 
 Adopt the code-quality standards from the [Janggi repository](https://github.com/neil-armstrong-fig/janggi) and the dependency-management standards from the [Event-Driven Ledger repository](https://github.com/neil-armstrong-fig/event-driven-ledger-example), without copying their acceptance-test systems or package graphs.
 
-- `pnpm-workspace.yaml` lists `webapp`, `workers/*` and `shared`; the root package only delegates.
+- `pnpm-workspace.yaml` lists `infra`, `webapp`, `workers/*`, and `shared`; the root package only delegates.
 - Every direct dependency lives in the default catalog at an exact version; `package.json` uses
   `catalog:` references.
 - Every catalog entry has a one-line comment stating its role and the reason for a non-latest pin.
@@ -159,8 +160,9 @@ relax the exclusions for the private CV, raw photographs, GPS metadata, phone nu
 - Do not create Git commits or alter the index unless the developer explicitly asks; they stage and commit
   themselves, and staged files remain editable.
 - Target public repository: `neil-armstrong-fig/personal-site` (`origin`).
-- CI/CD: `.github/workflows/ci-cd.yml` runs `pnpm build` on every pull request and push to `main`; only on `main` does it
-  then deploy to GitHub Pages and notify IndexNow, gated by that build. `webapp/public/CNAME` holds the custom domain.
+- CI/CD: `.github/workflows/ci-cd.yml` builds and verifies the Worker locally on pull requests and pushes to `main`.
+  On `main`, when `PERSONAL_SITE_DEPLOY_ENABLED=true`, it deploys the verified Astro build through Alchemy and
+  notifies IndexNow after the live checks pass.
   `.github/workflows/lighthouse.yml` audits `webapp/dist/` separately.
 - The contact Worker deploys through `.github/workflows/deploy-contact-worker.yml` on a push to `main` that changes
   `workers/contact-worker/src/`, its `wrangler.jsonc` or `shared/src/`, or when run by hand from GitHub, after its

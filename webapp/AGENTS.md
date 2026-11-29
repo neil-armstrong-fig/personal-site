@@ -1,6 +1,6 @@
 # AGENTS.md — webapp
 
-The Astro site, served statically from GitHub Pages at `https://neilarmstrong.dev`. Read `src/content/AGENTS.md`, and the `AGENTS.md` in the content type's folder, before
+The Astro site, served by Cloudflare Workers Static Assets at `https://neilarmstrong.dev`. Read `src/content/AGENTS.md`, and the `AGENTS.md` in the content type's folder, before
 touching content, and `src/scripts/AGENTS.md` before touching a command-line script.
 
 ## Stack
@@ -11,7 +11,7 @@ collections for projects, professional case studies, blog posts and trips, stati
 
 Prefer static Astro components and build-time work. Do not add React, Vue, a CMS, a further server runtime, a database,
 or client-side state unless a concrete requirement justifies it and the developer approves the scope change. The contact
-Worker (`workers/contact-worker/`) is the approved exception.
+Worker handles messages and the site Worker in `infra/` negotiates the homepage and 404 representations.
 
 ## Commands
 
@@ -272,6 +272,8 @@ webapp/src/pages/cycling/
   undated entry. The build job checks out the whole history (`fetch-depth: 0`), or every page would take one date.
 - `/llms.txt` is generated from `siteConfig` and the published case study, project and blog collections
   (`src/pages/llms.txt.ts`), so it cannot drift; never hand-write it.
+- `/index.md` uses the same published featured entries and introductory copy as the HTML homepage. The site Worker
+  serves it at `/` on a Markdown request. Keep the Markdown artifact out of the canonical sitemap.
 - The About page's FAQ is one typed list (`about/_components/faq/FaqEntries.ts`) rendered visibly and emitted as
   `FAQPage` JSON-LD, so the two always match. Keep answers plain text, with no markup.
 - Never add `meta keywords` or a `SearchAction` without a real site search.

@@ -1,6 +1,6 @@
-# The root package only delegates; the Astro site is `webapp`, each Cloudflare Worker lives under `workers/`, and
-# `shared` holds the config and code they use in common.
+# The root package only delegates. `infra` deploys the Astro build and `workers/` holds independently deployed Workers.
 packages:
+  - infra
   - shared
   - webapp
   - workers/*
@@ -40,6 +40,8 @@ catalog:
   "@eslint/js": 10.0.1
   # Lighthouse CI runner for the performance, accessibility, SEO, and best-practice budgets; current stable release at bootstrap.
   "@lhci/cli": 0.15.1
+  # Cloudflare provisioning, pinned to the version used by Gunsmith.
+  "alchemy": 0.94.0
   # Type declarations for the pinned Leaflet browser map library.
   "@types/leaflet": 1.9.22
   # Tailwind CSS's first-party Vite integration; current stable release at bootstrap.
@@ -66,13 +68,15 @@ catalog:
   sharp: 0.35.4
   # Tailwind CSS engine; current stable release at bootstrap.
   tailwindcss: 4.3.3
+  # TypeScript loader for the Alchemy CLI, pinned to the version used by Gunsmith.
+  "tsx": 4.23.15
   # Compiler; pinned to 6.x because Astro Check and typescript-eslint do not yet support TypeScript 7.
   typescript: 6.0.3
   # TypeScript-aware ESLint parser and rules; current stable release at bootstrap.
   typescript-eslint: 8.70.1
   # Node-environment unit test runner; current stable release at bootstrap.
   vitest: 5.0.1
-  # Cloudflare Workers CLI for local dev, secrets and deploys of the contact Worker; 4.145.0 was less than 24 hours old.
+  # CLI for local Workers checks and contact Worker deploys; 4.145.0 was less than 24 hours old at bootstrap.
   wrangler: 4.144.0
   # Bundled ffmpeg binaries (platform packages) for the local trip-video script; 1.1.0 is the latest release, unmaintained since 2022 but LGPL and adequate for H.264/AAC encoding.
   "@ffmpeg-installer/ffmpeg": 1.1.0

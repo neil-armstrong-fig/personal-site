@@ -5,7 +5,7 @@ sortOrder: 3
 summary: "My own site: a software reference and a home for my long cycling trips, built AI native and open source."
 datePublished: 2026-10-01
 technologies:
-  ["Astro", "TypeScript", "Tailwind CSS", "Leaflet", "Vitest", "Cloudflare Workers", "Cloudflare R2", "GitHub Pages"]
+  ["Astro", "TypeScript", "Tailwind CSS", "Leaflet", "Vitest", "Cloudflare Workers", "Cloudflare R2", "Alchemy"]
 repositoryUrl: "https://github.com/neil-armstrong-fig/personal-site"
 liveUrl: "https://neilarmstrong.dev/"
 liveLabel: "Visit the site"
@@ -25,7 +25,7 @@ This is my own website, and it has two jobs. The first is to be a reference for 
 
 ## Static, but not only static
 
-The site is static [Astro](https://astro.build/), built once and served from [GitHub Pages](https://pages.github.com/). It still does more than a pile of pages. Each trip pulls its figures from [Strava](https://www.strava.com/) at build time and shows them in metric and imperial. The ride maps are [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/), and they only load when you open a ride log and scroll to the map. Without JavaScript you still get every ride name, distance and photograph.
+The site is static [Astro](https://astro.build/), built once and served from [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/). Each trip pulls its figures from [Strava](https://www.strava.com/) at build time and shows them in metric and imperial. The ride maps are [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/), and they only load when you open a ride log and scroll to the map. Without JavaScript you still get every ride name, distance and photograph.
 
 ## A dark mode I can read
 
@@ -51,7 +51,7 @@ The contact form runs on a [Cloudflare Worker](https://www.cloudflare.com/produc
 
 ## Open source means easy hosting
 
-I used the same simple approach as Janggi. Cloudflare holds the domain and GitHub Pages hosts the site. Every pull request runs the full build. A push to `main` also deploys and then tells [IndexNow](https://www.indexnow.org/), so search engines hear about new pages quickly.
+I started with GitHub Pages and moved the site to Cloudflare so the same homepage URL can serve HTML or Markdown. Every pull request runs the full build. A push to `main` deploys that build through Alchemy. Once the live checks pass, it tells [IndexNow](https://www.indexnow.org/) about new pages.
 
 ## Findable by people and by AI
 
