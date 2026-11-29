@@ -10,8 +10,8 @@ it("describes the website without a search action", () => {
     "@type": "WebSite",
     "@id": siteIdentifiers.webSite,
     url: "https://neilarmstrong.dev/",
-    name: "Neil Armstrong Belfast",
-    alternateName: ["Neil Armstrong", "neilarmstrong.dev"],
+    name: "Neil Armstrong",
+    alternateName: ["neilarmstrong.dev"],
   });
   expect(node).not.toHaveProperty("potentialAction");
 });

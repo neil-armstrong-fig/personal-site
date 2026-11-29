@@ -44,11 +44,11 @@ if (homepageBlogPosts.length > 0) {
   <Section class="min-h-[calc(100svh-5rem)] overflow-hidden pt-[clamp(3rem,7vw,6rem)]">
     <Container class="relative z-1 grid items-center gap-12 md:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)]">
       <div>
-        <Eyebrow>Belfast · Northern Ireland</Eyebrow>
+        <Eyebrow>{siteConfig.identity.locationLabel}</Eyebrow>
 
         <h1 class="mb-6 max-w-[38rem] text-[clamp(1.6rem,1.3rem+1.3vw,2.3rem)] leading-[1.2] tracking-[-0.025em]">
-          I’m Neil Armstrong, a software architect in Belfast. I lead teams that build new products and modernise
-          critical systems.
+          I’m Neil Armstrong, a software architect based in {siteConfig.identity.baseCity}. I lead teams that build new
+          products and modernise critical systems.
         </h1>
 
         <p class="mb-8 max-w-[36rem] text-[1.1rem]">
@@ -68,7 +68,7 @@ if (homepageBlogPosts.length > 0) {
       </div>
 
       <div>
-        <Portrait image={portraitImage} alt="Neil Armstrong, a software architect and developer in Belfast" />
+        <Portrait image={portraitImage} alt={siteConfig.identity.name} />
       </div>
     </Container>
 

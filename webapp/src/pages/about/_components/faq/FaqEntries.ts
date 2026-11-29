@@ -1,11 +1,12 @@
 import type {FaqEntry} from "@src/pages/about/_components/faq/types/FaqEntry";
+import {siteConfig} from "@src/site/SiteConfig";
 
 // Plain text on purpose: the FAQPage structured data must match the visible answers exactly.
 export const faqEntries: readonly FaqEntry[] = [
   {
     question: "What do you do?",
     answer:
-      "I’m a software architect and developer in Belfast. I build TypeScript, React, and AWS serverless products and lead the teams doing it, while staying close to the code and the pipelines.",
+      "I’m a software architect and developer. I build TypeScript, React, and AWS serverless products and lead the teams doing it, while staying close to the code and the pipelines.",
   },
   {
     question: "Did you work at Instil?",
@@ -29,7 +30,7 @@ export const faqEntries: readonly FaqEntry[] = [
   },
   {
     question: "Where are you based, and would you relocate?",
-    answer: "I’m in Belfast, Northern Ireland, and open to relocation. I have the right to work in the UK and the EU.",
+    answer: `I’m based in ${siteConfig.identity.baseCity} and open to relocation. I have the right to work in the UK and the EU.`,
   },
   {
     question: "Are you available for work?",

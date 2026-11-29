@@ -13,7 +13,9 @@ const currentYear = new Date().getFullYear();
     <div>
       <p class="mb-0 font-serif text-[1.6rem] font-[650]">{siteConfig.identity.name}</p>
 
-      <p class="mb-0">{siteConfig.identity.publicTitle} in Belfast.</p>
+      <p class="mb-0">
+        {siteConfig.identity.publicTitle} · {siteConfig.identity.locationLabel}
+      </p>
     </div>
 
     <div class="grid justify-items-start gap-6 md:justify-items-end">

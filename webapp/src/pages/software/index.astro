@@ -8,6 +8,7 @@ import BlogPostCard from "@src/pages/_components/blog-post-card/BlogPostCard.ast
 import CardRail from "@src/pages/_components/card-rail/CardRail.astro";
 import {getPublishedProfessionalCaseStudies} from "@src/content/professional-case-study/GetPublishedProfessionalCaseStudies";
 import {getPublishedProjects} from "@src/content/project/GetPublishedProjects";
+import {siteConfig} from "@src/site/SiteConfig";
 import HowIWork from "./_components/how-i-work/HowIWork.astro";
 import ProfessionalCaseStudyCard from "./_components/professional-case-study-card/ProfessionalCaseStudyCard.astro";
 import ProjectCard from "./_components/project-card/ProjectCard.astro";
@@ -49,7 +50,7 @@ const description =
         compact
         eyebrow="Software"
         heading="Software architecture and engineering"
-        intro="I’m Neil Armstrong, a Belfast software architect and developer. I take products from early ideas to working software, transform systems that are hard to change, and use tests written in the language of the product as evidence. Below are my opinions on how to build software, the professional work behind them, and the open-source projects I maintain."
+        intro={`I’m Neil Armstrong, a software architect and developer based in ${siteConfig.identity.baseCity}. I take products from early ideas to working software, transform systems that are hard to change, and use tests written in the language of the product as evidence. Below are my opinions on how to build software, the professional work behind them, and the open-source projects I maintain.`}
       />
     </Container>
   </Section>

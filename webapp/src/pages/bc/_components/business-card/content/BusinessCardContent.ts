@@ -29,8 +29,8 @@ const siteHost = new URL(siteConfig.origin).host;
 export const businessCardContent: BusinessCardContent = {
   name: siteConfig.identity.name,
   title: siteConfig.identity.publicTitle,
-  location: siteConfig.identity.location,
-  portraitAlt: `${siteConfig.identity.name}, a software architect and developer in Belfast`,
+  location: siteConfig.identity.locationLabel,
+  portraitAlt: siteConfig.identity.name,
   links: [
     {label: siteConfig.socialLinks.linkedIn.label, href: siteConfig.socialLinks.linkedIn.href},
     {label: siteConfig.socialLinks.github.label, href: siteConfig.socialLinks.github.href},

@@ -5,8 +5,8 @@
 <h1 align="center">neilarmstrong.dev</h1>
 
 Source for [neilarmstrong.dev](https://neilarmstrong.dev), the personal website of Neil Armstrong, a software
-architect and developer in Belfast. It contains software case studies, open-source projects, and long-distance
-cycling stories.
+architect and developer based in London who previously worked in Belfast. It contains software case studies, open-source
+projects, and long-distance cycling stories.
 
 ```sh
 pnpm install --frozen-lockfile

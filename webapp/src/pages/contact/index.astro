@@ -12,8 +12,8 @@ import ContactForm from "./_components/contact-form/ContactForm.astro";
 ---
 
 <BaseLayout
-  title="Contact Neil Armstrong | Software Architect in Belfast"
-  description="How to get in touch with Neil Armstrong: message him on LinkedIn or through the contact form about product engineering, software architecture, and careful modernisation. UK and EU right to work, open to relocation."
+  title={`Contact Neil Armstrong | Software Architect in ${siteConfig.identity.baseCity}`}
+  description={`Contact Neil Armstrong, a software architect based in ${siteConfig.identity.baseCity}, via LinkedIn or the contact form. Open to relocation, with the right to work in the UK and the EU.`}
 >
   <Section>
     <Container>
@@ -36,7 +36,7 @@ import ContactForm from "./_components/contact-form/ContactForm.astro";
         <h2 class="mt-14">Practical details</h2>
 
         <ul>
-          <li>I’m based in Belfast, Northern Ireland, and I’m open to relocation.</li>
+          <li>I’m based in {siteConfig.identity.baseCity} and I’m open to relocation.</li>
 
           <li>I have the right to work in the UK and the EU.</li>
 

@@ -11,7 +11,7 @@ interface KeyFact {
 const keyFacts: readonly KeyFact[] = [
   {label: "Name", value: siteConfig.identity.name},
   {label: "Role", value: siteConfig.identity.publicTitle},
-  {label: "Based in", value: `${siteConfig.identity.location}. Open to relocation`},
+  {label: "Location", value: `${siteConfig.identity.locationLabel}, ${siteConfig.identity.country}`},
   {label: "Working in software since", value: "2011"},
   {label: "Previously", value: `${siteConfig.formerEmployer.name}, Belfast, 2013 to 2026`},
   {label: "Education", value: "First Class Honours in Computer Science, Ulster University"},
@@ -21,7 +21,7 @@ const keyFacts: readonly KeyFact[] = [
     label: "Stack",
     value: "TypeScript, JavaScript, React, Node.js, Kotlin, C#, and Java, with AWS serverless, CDK, and Terraform",
   },
-  {label: "Availability", value: "Open to conversations. Right to work in the UK and the EU"},
+  {label: "Availability", value: "Open to conversations and relocation. Right to work in the UK and the EU"},
   {label: "Outside work", value: "Long-distance solo cycling, guitar, video games, Korean"},
 ];
 ---

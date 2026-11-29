@@ -11,7 +11,10 @@ interface SocialLink {
 }
 
 interface SiteIdentity {
+  baseCity: string;
+  country: string;
   location: string;
+  locationLabel: string;
   name: string;
   publicTitle: string;
 }
@@ -58,28 +61,34 @@ const navigation: readonly NavigationItem[] = [
   {label: "Play Janggi", href: "https://janggi.neilarmstrong.dev/", external: true},
 ];
 
+const baseCity = "London";
+const country = "United Kingdom";
+const name = "Neil Armstrong";
+
 export const siteConfig = {
-  alternateSiteNames: ["Neil Armstrong", "neilarmstrong.dev"],
+  alternateSiteNames: ["neilarmstrong.dev"],
   contactForm: {
     endpoint: "https://contact.neilarmstrong.dev/",
     turnstileSiteKey: "0x4AAAAAAFKqAHuA_va64uY7",
   },
-  description:
-    "Neil Armstrong is a Belfast software architect who builds new products, transforms critical systems, and leads teams with readable tests and AI-native engineering. He also cycles long trips.",
+  description: `${name} is a software architect based in ${baseCity} who builds new products, transforms critical systems, and leads teams with readable tests and AI-native engineering. He also cycles long trips.`,
   formerEmployer: {name: "Instil Software", href: "https://www.linkedin.com/company/instilhq"},
   identity: {
-    location: "Belfast, Northern Ireland",
-    name: "Neil Armstrong",
+    baseCity,
+    country,
+    location: `${baseCity}, ${country}`,
+    locationLabel: `${baseCity} / Belfast`,
+    name,
     publicTitle: "Software architect and developer",
   },
   navigation,
   origin: "https://neilarmstrong.dev",
-  siteName: "Neil Armstrong Belfast",
+  siteName: name,
   socialLinks: {
     linkedIn: {label: "LinkedIn", href: "https://www.linkedin.com/in/neil-armstrong-dev/"},
     github: {label: "GitHub", href: "https://github.com/neil-armstrong-fig"},
     strava: {label: "Strava", href: "https://www.strava.com/athletes/105635309"},
     instagram: {label: "Instagram", href: "https://www.instagram.com/neil_armstrong_slf/"},
   },
-  title: "Neil Armstrong | Software Architect & Developer in Belfast",
+  title: `${name} | Software Architect & Developer in ${baseCity}`,
 } as const satisfies SiteConfiguration;

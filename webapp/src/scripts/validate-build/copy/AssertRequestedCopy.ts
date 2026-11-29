@@ -5,7 +5,8 @@ type ExpectedCopyByRoute = Record<string, readonly string[]>;
 export function assertRequestedCopy(html: string, route: string): void {
   const expectedByRoute: ExpectedCopyByRoute = {
     "/": [
-      "I’m Neil Armstrong, a software architect in Belfast",
+      "London / Belfast",
+      "I’m Neil Armstrong, a software architect based in London",
       "Products and systems I’ve delivered",
       "Reinventing audio installation software",
       "Build it again, but better",
@@ -15,6 +16,8 @@ export function assertRequestedCopy(html: string, route: string): void {
     ],
     "/about/": [
       "<h1>About Neil Armstrong</h1>",
+      "I’m a software architect and developer based in London",
+      "London / Belfast, United Kingdom",
       "cross-functional teams",
       "domain-specific languages",
       "New products, fast",
@@ -28,10 +31,12 @@ export function assertRequestedCopy(html: string, route: string): void {
       'href="https://www.linkedin.com/company/instilhq"',
       '"@type":"FAQPage"',
     ],
+    "/bc/": [">London / Belfast</p>"],
+    "/contact/": ["I’m based in London and I’m open to relocation.", "I have the right to work in the UK and the EU."],
     "/cycling/": ["Pedals instead of pull requests"],
     "/software/": [
       "Software architecture and engineering",
-      "I’m Neil Armstrong, a Belfast software architect and developer",
+      "I’m Neil Armstrong, a software architect and developer based in London",
       "What I have delivered",
       "Build it again, but better",
       "What sets me apart",

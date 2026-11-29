@@ -22,7 +22,8 @@ file holds only what applies everywhere.
   zone ID, token, secret or personal address in it.
 - Do not reinterpret the site as an online CV, recruiting landing page, cycling-only site, or astronaut-themed novelty.
   Software is the primary content; cycling is a substantial secondary section.
-- The public positioning is “Software architect and developer in Belfast.” The voice is first person, concise,
+- The public positioning is “Software architect and developer based in London.” Use “London / Belfast” as the short
+  location label. The voice is first person, concise,
   technically credible, and written in UK English. It must not read as machine-written: no em dashes or semicolons
   in new copy, and no stock phrasing. `webapp/src/content/AGENTS.md` has the voice rules and the list of tells.
 

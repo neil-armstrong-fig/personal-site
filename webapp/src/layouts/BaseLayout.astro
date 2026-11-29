@@ -28,7 +28,7 @@ interface Props {
 const {title, description, openGraphType = "website", structuredData = [], noindex = false, bare = false} = Astro.props;
 const canonicalUrl = absoluteUrl(Astro.url.pathname);
 const socialImageUrl = absoluteUrl("/default-social-card.png");
-const socialImageAlt = `${siteConfig.identity.name}, ${siteConfig.identity.publicTitle.toLowerCase()} in Belfast`;
+const socialImageAlt = `${siteConfig.identity.name}, ${siteConfig.identity.publicTitle.toLowerCase()}. ${siteConfig.identity.locationLabel}.`;
 ---
 
 <!doctype html>
