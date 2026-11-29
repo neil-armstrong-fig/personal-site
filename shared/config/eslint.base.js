@@ -4,7 +4,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 import {defineConfig} from "eslint/config";
 
-export const ignores = ["**/dist/**", "**/coverage/**", "**/.wrangler/**"];
+export const ignores = ["**/dist/**", "**/coverage/**", "**/.wrangler/**", "**/.alchemy/**"];
 
 const workspaceScope = "@personal-site";
 

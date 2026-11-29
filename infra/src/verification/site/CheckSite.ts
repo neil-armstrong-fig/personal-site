@@ -109,7 +109,13 @@ async function waitForRelease(origin: string, release: string): Promise<void> {
 
 function checkNegotiated(response: Response, status: number, type: string): void {
   equal(response.status, status, response.url);
-  equal(response.headers.get("Content-Type")?.toLowerCase(), `${type}; charset=utf-8`, response.url);
+  const contentType = response.headers.get("Content-Type")?.toLowerCase() ?? "";
+  if (type === "text/html") {
+    // Workers Static Assets can omit the charset for HTML, whose head declares UTF-8.
+    match(contentType, /^text\/html(?:;\s*charset=utf-8)?$/, response.url);
+  } else {
+    equal(contentType, `${type}; charset=utf-8`, response.url);
+  }
   ok(response.headers.get("Vary")?.toLowerCase().split(/,\s*/).includes("accept"), response.url);
 }
 

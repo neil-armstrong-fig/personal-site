@@ -161,10 +161,10 @@ relax the exclusions for the private CV, raw photographs, GPS metadata, phone nu
   themselves, and staged files remain editable.
 - Target public repository: `neil-armstrong-fig/personal-site` (`origin`).
 - CI/CD: `.github/workflows/ci-cd.yml` builds and verifies the Worker locally on pull requests and pushes to `main`.
-  On `main`, when `PERSONAL_SITE_DEPLOY_ENABLED=true`, it deploys the verified Astro build through Alchemy and
-  notifies IndexNow after the live checks pass.
+  On upstream `main` it deploys the verified Astro build through Alchemy and notifies IndexNow after live verification.
+  Repositories with GitHub Pages enabled also publish a static preview at their Pages URL.
   `.github/workflows/lighthouse.yml` audits `webapp/dist/` separately.
-- The contact Worker deploys through `.github/workflows/deploy-contact-worker.yml` on a push to `main` that changes
+- The contact Worker deploys through `.github/workflows/deploy-contact-worker.yml` on a push to upstream `main` that changes
   `workers/contact-worker/src/`, its `wrangler.jsonc` or `shared/src/`, or when run by hand from GitHub, after its
   package checks. It needs the repository secrets
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; the Worker's own secrets are set once with `wrangler secret put`.

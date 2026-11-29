@@ -16,6 +16,7 @@
     "smoke": "node --import tsx src/verification/VerifySite.ts",
     "smoke:local": "node --import tsx src/verification/VerifyLocalSite.ts",
     "stamp": "node src/release/StampRelease.ts",
+    "prepare:pages": "node src/github-pages/PreparePages.ts",
     "provision": "NODE_OPTIONS=--import=tsx alchemy deploy ./src/Infrastructure.ts --stage prod"
   },
   "devDependencies": {

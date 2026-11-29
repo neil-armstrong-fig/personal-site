@@ -35,8 +35,9 @@ zone ID, and `<inbox>` is the address contact messages are delivered to.
 
 ### GitHub (created by hand)
 
-- **Site release:** GitHub Actions deploys through Alchemy when the repository Actions variable
-  `PERSONAL_SITE_DEPLOY_ENABLED` is `true`. Leave it unset until the first Cloudflare release passes live verification.
+- **Site release:** GitHub Actions deploys through Alchemy from upstream `main` after the build and local Worker checks.
+- **Pages preview:** In Settings → Pages, choose GitHub Actions as the source and use the default GitHub Pages URL.
+  Forks can use the same preview workflow after enabling Actions and selecting that Pages source.
 - **Pages** on the Janggi repository: custom domain `janggi.neilarmstrong.dev`, HTTPS enforced.
 - **Repository secrets used by workflows:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for deployment,
   plus `ALCHEMY_PASSWORD` and `ALCHEMY_STATE_TOKEN` for the site release. The Strava credentials live in the local
@@ -78,11 +79,11 @@ zone ID, and `<inbox>` is the address contact messages are delivered to.
 
 ## What is automated
 
-| Trigger                                                                                                               | Workflow                    | Does                                                                                                                                                                                                                                                                                                 |
-| --------------------------------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Push to `main`, or a pull request                                                                                     | `ci-cd.yml`                 | `pnpm build` (all package checks, the Astro build, and `validate:build`, which HEAD-checks every trip video on the R2 origin). Verifies the built site in local Wrangler. With the release variable enabled, it deploys the tested artifact on `main` and notifies IndexNow after live verification. |
-| Push to `main`                                                                                                        | `lighthouse.yml`            | Lighthouse CI against `webapp/dist/`.                                                                                                                                                                                                                                                                |
-| Push to `main` that changes `workers/contact-worker/src/**`, its `wrangler.jsonc` or `shared/src/**`, or a manual run | `deploy-contact-worker.yml` | The `shared` and Worker checks, then `wrangler deploy`, which also applies the custom-domain route from `wrangler.jsonc`. Secrets are untouched.                                                                                                                                                     |
+| Trigger                                                                                                                        | Workflow                    | Does                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Push to `main`, or a pull request                                                                                              | `ci-cd.yml`                 | Builds and verifies the site in local Wrangler. On upstream `main`, deploys to Cloudflare and notifies IndexNow after live verification. When Pages is enabled, also publishes the static preview on `main`. |
+| Push to `main`                                                                                                                 | `lighthouse.yml`            | Lighthouse CI against `webapp/dist/`.                                                                                                                                                                        |
+| Push to upstream `main` that changes `workers/contact-worker/src/**`, its `wrangler.jsonc` or `shared/src/**`, or a manual run | `deploy-contact-worker.yml` | The `shared` and Worker checks, then `wrangler deploy`, which also applies the custom-domain route from `wrangler.jsonc`.                                                                                    |
 
 **Not automated, always by hand:** uploading videos to R2 (`rclone copy`, dry run first), the bucket's domain and CORS,
 every secret, Turnstile, Email Routing, DNS beyond the automatic records, Search Console, the Strava sync and media
@@ -120,7 +121,7 @@ scripts, and photo and video processing. Pushing the site does not publish the W
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` using the correct account and a token that can edit Worker scripts.
    Set a dedicated `ALCHEMY_PASSWORD` for state encryption and a separate `ALCHEMY_STATE_TOKEN` for access to the
    state Worker. Use stable random values and store them privately in the local release environment and GitHub Actions.
-2. Keep `PERSONAL_SITE_DEPLOY_ENABLED` unset. From the clean, tested release commit, run:
+2. For a manual first release, run these commands from a clean, tested commit:
 
    ```sh
    pnpm build
@@ -129,15 +130,14 @@ scripts, and photo and video processing. Pushing the site does not publish the W
    pnpm --filter @personal-site/infra provision
    ```
 
-3. Record the previous apex and www DNS values and keep the existing GitHub Pages deployment available for rollback.
+3. For a DNS cutover, record the previous apex and www DNS values for rollback.
    Attach `neilarmstrong.dev` to `personal-site-webapp` under **Workers & Pages → Settings → Domains & Routes**.
-   Replace the four previous GitHub Pages apex A records with the Worker custom domain record. Set the `www` record
-   and the exact-host www and HTTPS redirects described above. Scope the redirects to the apex and `www`.
+   Remove the old apex address records or apex CNAME so Cloudflare can create the Worker-managed record. Set the `www`
+   record and the exact-host www and HTTPS redirects described above. Scope the redirects to the apex and `www`.
 4. Run `pnpm --filter @personal-site/infra smoke https://neilarmstrong.dev` from the same build. Check a trip video and
    the live site in a browser. If the cutover fails, remove the new apex domain and redirects and restore the previous
-   DNS records. Once the checks pass, retire Pages in this repository and set `PERSONAL_SITE_DEPLOY_ENABLED=true`.
-   Dispatch the workflow from `main` and verify the deployed commit and IndexNow result. Later releases can be
-   rolled back to a previously deployed Worker version from the Cloudflare dashboard.
+   DNS records. Once the checks pass, run CI/CD from `main` and verify the deployed commit, Pages preview, and IndexNow.
+   Later releases can be rolled back to a previously deployed Worker version from the Cloudflare dashboard.
 
 ## Privacy notes
 

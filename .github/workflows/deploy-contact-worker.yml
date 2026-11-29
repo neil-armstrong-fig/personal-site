@@ -21,6 +21,7 @@ concurrency:
 jobs:
   deploy:
     name: Check and deploy
+    if: github.repository == 'neil-armstrong-fig/personal-site'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

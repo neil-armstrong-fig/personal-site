@@ -23,5 +23,6 @@ coverage/
 /workers/*/.dev.vars
 /infra/.alchemy/
 /infra/.wrangler/
+/infra/dist/
 # Playwright MCP session output (snapshots, screenshots, console logs).
 .playwright-mcp/

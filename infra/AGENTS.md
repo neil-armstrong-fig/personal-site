@@ -11,3 +11,6 @@ the request. The Worker loads the built 404 page through `ASSETS` for HTML clien
   `pnpm --filter @personal-site/infra smoke:local` for the HTTP checks against local Workers Static Assets.
 - `pnpm --filter @personal-site/infra provision` deploys the existing build and changes live infrastructure.
   Supply credentials through the environment. The deploy and DNS cutover are documented in the root setup guide.
+- `PAGES_BASE_PATH=/personal-site pnpm --filter @personal-site/infra prepare:pages` copies the build to
+  `infra/dist/pages` and scopes its browser-facing URLs to the GitHub Pages project path. CI gets the path from
+  GitHub. The preview is marked `noindex` and keeps the production canonical URLs.

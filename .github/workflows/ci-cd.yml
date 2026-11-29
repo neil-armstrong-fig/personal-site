@@ -13,6 +13,9 @@ jobs:
   build:
     name: Build and validate
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     concurrency:
       group: ci-cd-${{ github.ref }}
       cancel-in-progress: true
@@ -38,17 +41,31 @@ jobs:
 
       - run: pnpm --filter @personal-site/infra smoke:local
 
-      - if: github.ref == 'refs/heads/main'
+      - if: github.ref == 'refs/heads/main' && github.repository == 'neil-armstrong-fig/personal-site'
         uses: actions/upload-artifact@v7
         with:
           name: webapp
           path: webapp/dist/
           if-no-files-found: error
 
+      - id: pages
+        if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
+        uses: actions/configure-pages@v6
+
+      - if: steps.pages.outcome == 'success'
+        run: pnpm --filter @personal-site/infra prepare:pages
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: infra/dist/pages/
+
   deploy:
     name: Deploy and verify Cloudflare site
     needs: build
-    if: github.ref == 'refs/heads/main' && vars.PERSONAL_SITE_DEPLOY_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && github.repository == 'neil-armstrong-fig/personal-site'
     runs-on: ubuntu-latest
     concurrency:
       group: personal-site-webapp-production
@@ -98,3 +115,23 @@ jobs:
       - run: node --import ./src/scripts/register-src-alias/RegisterSrcAlias.ts src/scripts/submit-index-now/SubmitIndexNow.ts
         if: steps.tip.outputs.current == 'true'
         working-directory: webapp
+
+  deploy-pages:
+    name: Deploy GitHub Pages preview
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 1200000

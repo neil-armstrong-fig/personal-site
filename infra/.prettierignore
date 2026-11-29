@@ -1,3 +1,4 @@
 .alchemy/
 .wrangler/
 coverage/
+dist/
