@@ -1,0 +1,21 @@
+---
+import {getPublishedProjects} from "@src/content/project/GetPublishedProjects";
+import ProjectCard from "@src/pages/software/_components/project-card/ProjectCard.astro";
+import {ARCHIVE_CARD_IMAGE_SIZES} from "@src/pages/software/archive/_components/card-image/ArchiveCardImageSizes";
+import SoftwareArchive from "@src/pages/software/archive/_components/software-archive/SoftwareArchive.astro";
+
+const projects = await getPublishedProjects();
+---
+
+<SoftwareArchive
+  heading="Open-source projects"
+  description="The software I build in the open and the architecture and testing decisions behind each project."
+  returnSection="open-source"
+  hasEntries={projects.length > 0}
+>
+  {projects.map(project => (
+    <li>
+      <ProjectCard project={project} compact imageSizes={ARCHIVE_CARD_IMAGE_SIZES} />
+    </li>
+  ))}
+</SoftwareArchive>

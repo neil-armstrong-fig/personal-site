@@ -1,0 +1,21 @@
+---
+import {getPublishedBlogPosts} from "@src/content/blog/GetPublishedBlogPosts";
+import BlogPostCard from "@src/pages/_components/blog-post-card/BlogPostCard.astro";
+import {ARCHIVE_CARD_IMAGE_SIZES} from "@src/pages/software/archive/_components/card-image/ArchiveCardImageSizes";
+import SoftwareArchive from "@src/pages/software/archive/_components/software-archive/SoftwareArchive.astro";
+
+const posts = await getPublishedBlogPosts();
+---
+
+<SoftwareArchive
+  heading="Opinions"
+  description="My writing on software architecture, testing, and how I build and deliver software."
+  returnSection="blog"
+  hasEntries={posts.length > 0}
+>
+  {posts.map(post => (
+    <li>
+      <BlogPostCard post={post} compact imageSizes={ARCHIVE_CARD_IMAGE_SIZES} />
+    </li>
+  ))}
+</SoftwareArchive>

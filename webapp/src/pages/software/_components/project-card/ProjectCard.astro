@@ -10,15 +10,16 @@ interface Props {
   project: CollectionEntry<"projects">;
   level?: CaseStudyHeadingLevel;
   compact?: boolean;
+  imageSizes?: string;
 }
 
-const {project, level = 2, compact = false} = Astro.props;
+const {project, level = 2, compact = false, imageSizes} = Astro.props;
 const Heading = `h${level}` as const;
 let imageWidths = [400, 800];
-let imageSizes = "(min-width: 60rem) 30rem, 100vw";
+let defaultImageSizes = "(min-width: 60rem) 30rem, 100vw";
 if (compact) {
   imageWidths = COMPACT_CARD_IMAGE.widths;
-  imageSizes = COMPACT_CARD_IMAGE.sizes;
+  defaultImageSizes = COMPACT_CARD_IMAGE.sizes;
 }
 const {title, cardTitle, summary, technologies, heroImage, heroImageDark, heroAlt} = project.data;
 ---
@@ -42,7 +43,7 @@ const {title, cardTitle, summary, technologies, heroImage, heroImageDark, heroAl
       darkSrc={heroImageDark}
       alt={heroAlt}
       widths={imageWidths}
-      sizes={imageSizes}
+      sizes={imageSizes ?? defaultImageSizes}
     />
   </a>
 

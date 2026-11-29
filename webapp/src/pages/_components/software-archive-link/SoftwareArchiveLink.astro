@@ -1,0 +1,24 @@
+---
+import Button from "@src/components/actions/button/Button.astro";
+
+const linkNames = {
+  opinions: "View all opinions",
+  "case-studies": "View all professional case studies",
+  "open-source": "View all open-source projects",
+} as const;
+
+interface Props {
+  archive: keyof typeof linkNames;
+  fromHome?: boolean;
+}
+
+const {archive, fromHome = false} = Astro.props;
+let href = `/software/archive/${archive}/`;
+if (fromHome) {
+  href += "#from-home";
+}
+---
+
+<Button variant="secondary" class="md:hidden" href={href} aria-label={linkNames[archive]}>
+  View all
+</Button>

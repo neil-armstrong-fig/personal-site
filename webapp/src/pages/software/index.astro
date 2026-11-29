@@ -12,6 +12,7 @@ import HowIWork from "./_components/how-i-work/HowIWork.astro";
 import ProfessionalCaseStudyCard from "./_components/professional-case-study-card/ProfessionalCaseStudyCard.astro";
 import ProjectCard from "./_components/project-card/ProjectCard.astro";
 import SectionNav from "@src/pages/_components/section-nav/SectionNav.astro";
+import SoftwareArchiveLink from "@src/pages/_components/software-archive-link/SoftwareArchiveLink.astro";
 import {buildSoftwareCollectionPageNode} from "./_components/software-collection-page-node/SoftwareCollectionPageNode";
 
 const projects = await getPublishedProjects();
@@ -63,7 +64,9 @@ const description =
           eyebrow="Opinions"
           heading="How I like to build software"
           intro="Shorter pieces on technique, written to sit beside the case studies."
-        />
+        >
+          <SoftwareArchiveLink archive="opinions" />
+        </SectionHeading>
       </Container>
 
       <CardRail label="Opinions">
@@ -87,7 +90,9 @@ const description =
         eyebrow="Professional work"
         heading="What I have delivered"
         intro="These case studies are anonymised, but the systems, decisions, and outcomes are real."
-      />
+      >
+        {professionalCaseStudies.length > 0 && <SoftwareArchiveLink archive="case-studies" />}
+      </SectionHeading>
     </Container>
 
     <CardRail label="Professional work">
@@ -110,7 +115,9 @@ const description =
         eyebrow="Open source"
         heading="Projects built in the open"
         intro="Useful software you can use today, and a closer look at the architecture, testing, and delivery decisions behind it."
-      />
+      >
+        {projects.length > 0 && <SoftwareArchiveLink archive="open-source" />}
+      </SectionHeading>
 
       {projects.length === 0 && <p>Open-source case studies are in preparation.</p>}
     </Container>

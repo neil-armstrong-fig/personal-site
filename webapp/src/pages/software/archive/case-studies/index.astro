@@ -1,0 +1,21 @@
+---
+import {getPublishedProfessionalCaseStudies} from "@src/content/professional-case-study/GetPublishedProfessionalCaseStudies";
+import ProfessionalCaseStudyCard from "@src/pages/software/_components/professional-case-study-card/ProfessionalCaseStudyCard.astro";
+import {ARCHIVE_CARD_IMAGE_SIZES} from "@src/pages/software/archive/_components/card-image/ArchiveCardImageSizes";
+import SoftwareArchive from "@src/pages/software/archive/_components/software-archive/SoftwareArchive.astro";
+
+const caseStudies = await getPublishedProfessionalCaseStudies();
+---
+
+<SoftwareArchive
+  heading="Professional case studies"
+  description="Case studies from my work delivering new products and modernising critical software systems."
+  returnSection="professional-work"
+  hasEntries={caseStudies.length > 0}
+>
+  {caseStudies.map(caseStudy => (
+    <li>
+      <ProfessionalCaseStudyCard caseStudy={caseStudy} compact imageSizes={ARCHIVE_CARD_IMAGE_SIZES} />
+    </li>
+  ))}
+</SoftwareArchive>

@@ -2,6 +2,7 @@
 import Button from "@src/components/actions/button/Button.astro";
 import Portrait from "@src/pages/_components/portrait/Portrait.astro";
 import SectionNav from "@src/pages/_components/section-nav/SectionNav.astro";
+import SoftwareArchiveLink from "@src/pages/_components/software-archive-link/SoftwareArchiveLink.astro";
 import Container from "@src/components/layout/container/Container.astro";
 import Section from "@src/components/layout/section/Section.astro";
 import SectionHeading from "@src/components/layout/section-heading/SectionHeading.astro";
@@ -92,7 +93,9 @@ if (homepageBlogPosts.length > 0) {
         heading="Products and systems I’ve delivered"
         intro="Anonymised case studies, from bespoke new products from scratch to critical system migrations."
       >
-        <Button variant="secondary" href="/software/#professional-work">
+        <SoftwareArchiveLink archive="case-studies" fromHome />
+
+        <Button variant="secondary" class="max-md:hidden" href="/software/#professional-work">
           See all software work
         </Button>
       </SectionHeading>
@@ -107,7 +110,9 @@ if (homepageBlogPosts.length > 0) {
       >
         <Container>
           <SectionHeading level={2} eyebrow="Opinions" heading="How I like to build software">
-            <Button variant="secondary" href="/software/#blog">
+            <SoftwareArchiveLink archive="opinions" fromHome />
+
+            <Button variant="secondary" class="max-md:hidden" href="/software/#blog">
               See all posts
             </Button>
           </SectionHeading>
@@ -130,7 +135,9 @@ if (homepageBlogPosts.length > 0) {
         heading="Projects built in the open"
         intro="Software I build in the open, and how I approach architecture."
       >
-        <Button variant="secondary" href="/software/#open-source">
+        <SoftwareArchiveLink archive="open-source" fromHome />
+
+        <Button variant="secondary" class="max-md:hidden" href="/software/#open-source">
           See all open source
         </Button>
       </SectionHeading>

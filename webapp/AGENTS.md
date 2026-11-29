@@ -182,7 +182,10 @@ webapp/src/pages/cycling/
   section, closes it on a link, outside click or Escape, and hides it over the footer) and the dot rail above it. It is
   deliberately away from the header menu so the two never read as one navigation. Only the sticky header (from `md`)
   needs clearing, so an anchored `Section` takes `scroll-mt-4 md:scroll-mt-24`.
-  There is no `/blog/` index: it redirects to `/software/#blog`, and posts keep their `/blog/<slug>/` URLs.
+  On mobile, the three software rails link to their own `/software/archive/` pages. Each archive renders
+  every published entry in one column of compact cards with image sizing for the wider column.
+  Home links add `#from-home` to select the return link back to the same carousel. Direct visits return to Software.
+  `/blog/` redirects to `/software/#blog`, and posts keep their `/blog/<slug>/` URLs.
   `/software/` is short enough that Chrome's lazy-load distance reaches every card image, which put LCP at the 2.5 s
   limit. Its sections below the fold use `content-visibility: auto` with a `contain-intrinsic-size` per breakpoint
   (measure the section's rendered height at 390, 820 and 1440 px and keep the estimates close), so their images wait

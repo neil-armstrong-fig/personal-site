@@ -12,15 +12,16 @@ interface Props {
   post: CollectionEntry<"blogPosts">;
   level?: HeadingLevel;
   compact?: boolean;
+  imageSizes?: string;
 }
 
-const {post, level = 2, compact = false} = Astro.props;
+const {post, level = 2, compact = false, imageSizes} = Astro.props;
 const Heading = `h${level}` as const;
 let imageWidths = [400, 800];
-let imageSizes = "(min-width: 60rem) 30rem, 100vw";
+let defaultImageSizes = "(min-width: 60rem) 30rem, 100vw";
 if (compact) {
   imageWidths = COMPACT_CARD_IMAGE.widths;
-  imageSizes = COMPACT_CARD_IMAGE.sizes;
+  defaultImageSizes = COMPACT_CARD_IMAGE.sizes;
 }
 const {title, summary, datePublished, topics, diagram} = post.data;
 ---
@@ -49,7 +50,7 @@ const {title, summary, datePublished, topics, diagram} = post.data;
         darkSrc={diagram.imageDark}
         alt={diagram.alt}
         widths={imageWidths}
-        sizes={imageSizes}
+        sizes={imageSizes ?? defaultImageSizes}
         quality={90}
       />
     </a>

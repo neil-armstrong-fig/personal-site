@@ -9,6 +9,8 @@ const SECTION_NAV = "src/pages/_components/section-nav";
 const CARD_RAIL = "src/pages/_components/card-rail";
 const BLOG_POST_CARD = "src/pages/_components/blog-post-card";
 const BLOG_POST_DATE = "src/pages/_components/blog-post-date";
+const SOFTWARE_ARCHIVE_LINK = "src/pages/_components/software-archive-link";
+const SOFTWARE_ARCHIVE = "src/pages/software/archive";
 
 /** Pages with one folder of their own and nothing else behind them. */
 const STANDALONE_PAGES: readonly string[] = ["about", "contact", "privacy"];
@@ -54,7 +56,10 @@ function sourcesOfSection(
 }
 
 function softwareSources(slug: string | undefined, chapter: string | undefined): readonly string[] | undefined {
-  if (chapter !== undefined) return undefined;
+  if (chapter !== undefined) {
+    if (slug === "archive") return softwareArchiveSources(chapter);
+    return undefined;
+  }
 
   if (slug === undefined) {
     return [
@@ -64,6 +69,7 @@ function softwareSources(slug: string | undefined, chapter: string | undefined):
       CARD_RAIL,
       BLOG_POST_CARD,
       BLOG_POST_DATE,
+      SOFTWARE_ARCHIVE_LINK,
       PROJECTS,
       CASE_STUDIES,
       BLOG_POSTS,
@@ -77,6 +83,26 @@ function softwareSources(slug: string | undefined, chapter: string | undefined):
     `${PROJECTS}/${slug}`,
     `${CASE_STUDIES}/${slug}`,
   ];
+}
+
+function softwareArchiveSources(archive: string): readonly string[] | undefined {
+  const sharedSources = [
+    `${SOFTWARE_ARCHIVE}/${archive}/index.astro`,
+    `${SOFTWARE_ARCHIVE}/_components`,
+    `${CARD_RAIL}/CompactCardImage.ts`,
+    "src/pages/_components/themed-image",
+  ];
+
+  switch (archive) {
+    case "opinions":
+      return [...sharedSources, BLOG_POST_CARD, BLOG_POST_DATE, BLOG_POSTS];
+    case "case-studies":
+      return [...sharedSources, "src/pages/software/_components/professional-case-study-card", CASE_STUDIES];
+    case "open-source":
+      return [...sharedSources, "src/pages/software/_components/project-card", PROJECTS];
+    default:
+      return undefined;
+  }
 }
 
 function blogSources(slug: string | undefined, chapter: string | undefined): readonly string[] | undefined {

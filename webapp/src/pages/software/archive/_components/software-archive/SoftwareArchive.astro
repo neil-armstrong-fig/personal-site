@@ -1,0 +1,45 @@
+---
+import Button from "@src/components/actions/button/Button.astro";
+import Container from "@src/components/layout/container/Container.astro";
+import Section from "@src/components/layout/section/Section.astro";
+import SectionHeading from "@src/components/layout/section-heading/SectionHeading.astro";
+import BaseLayout from "@src/layouts/BaseLayout.astro";
+
+interface Props {
+  heading: string;
+  description: string;
+  returnSection: string;
+  hasEntries: boolean;
+}
+
+const {heading, description, returnSection, hasEntries} = Astro.props;
+---
+
+<BaseLayout title={`${heading} | Neil Armstrong`} description={description}>
+  <Section compact>
+    <Container class="max-w-copy">
+      <SectionHeading eyebrow="Software" heading={heading} compact>
+        <!-- The hidden fragment target selects the home link without scrolling past the site header. -->
+        <span id="from-home" class="peer" hidden></span>
+
+        <Button variant="secondary" class="peer-target:hidden" href={`/software/#${returnSection}`}>
+          Back to software
+        </Button>
+
+        <div class="hidden peer-target:block">
+          <Button variant="secondary" href={`/#${returnSection}`}>
+            Back to home
+          </Button>
+        </div>
+      </SectionHeading>
+
+      {hasEntries && (
+        <ul class="grid min-w-0 gap-4" role="list">
+          <slot />
+        </ul>
+      )}
+
+      {!hasEntries && <p>Nothing published yet.</p>}
+    </Container>
+  </Section>
+</BaseLayout>

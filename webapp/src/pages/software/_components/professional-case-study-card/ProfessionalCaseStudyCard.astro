@@ -10,15 +10,16 @@ interface Props {
   caseStudy: CollectionEntry<"professionalCaseStudies">;
   level?: CaseStudyHeadingLevel;
   compact?: boolean;
+  imageSizes?: string;
 }
 
-const {caseStudy, level = 2, compact = false} = Astro.props;
+const {caseStudy, level = 2, compact = false, imageSizes} = Astro.props;
 const Heading = `h${level}` as const;
 let imageWidths = [400, 800];
-let imageSizes = "(min-width: 60rem) 30rem, 100vw";
+let defaultImageSizes = "(min-width: 60rem) 30rem, 100vw";
 if (compact) {
   imageWidths = COMPACT_CARD_IMAGE.widths;
-  imageSizes = COMPACT_CARD_IMAGE.sizes;
+  defaultImageSizes = COMPACT_CARD_IMAGE.sizes;
 }
 const {title, summary, careerPeriod, role, team, technologies, diagram} = caseStudy.data;
 const leadership = [role, team].filter((part): part is string => part !== undefined);
@@ -52,7 +53,7 @@ if (compact && role !== undefined) {
         darkSrc={diagram.imageDark}
         alt={diagram.alt}
         widths={imageWidths}
-        sizes={imageSizes}
+        sizes={imageSizes ?? defaultImageSizes}
         quality={90}
       />
     </a>
