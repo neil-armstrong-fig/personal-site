@@ -51,7 +51,7 @@ The contact form runs on a [Cloudflare Worker](https://www.cloudflare.com/produc
 
 ## Open source means easy hosting
 
-I started with GitHub Pages and moved the site to Cloudflare so the same homepage URL can serve HTML or Markdown. Every pull request runs the full build. A push to `main` deploys that build through Alchemy. Once the live checks pass, it tells [IndexNow](https://www.indexnow.org/) about new pages.
+I started with GitHub Pages and moved the site to Cloudflare so the same homepage URL can serve HTML or Markdown. Every pull request runs the full build. A push to `main` deploys that build through Alchemy. Once the live checks pass, it tells [IndexNow](https://www.indexnow.org/) about new pages. GitHub Pages still publishes a [preview of the same build](https://neil-armstrong-fig.github.io/personal-site/) for testing, and forks can use the same workflow to publish their own.
 
 ## Findable by people and by AI
 
